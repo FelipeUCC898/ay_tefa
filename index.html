@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#1b1024">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Ay Tefa · Felipe</title>
+  <link rel="icon" href="corazon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="estilos.css">
+  <script src="datos.js" defer></script>
+  <script src="reproductor.js" defer></script>
+</head>
+<body>
+  <div class="landscape" aria-hidden="true"></div>
+  <header>
+    <div class="dedication">
+      <svg viewBox="0 0 36 30" aria-hidden="true">
+        <g transform="rotate(-9 18 15)">
+          <rect x="2" y="5" width="32" height="21" rx="3"/>
+          <path d="m3.5 7 14.5 11L32.5 7M3.5 24l10-9m9 0 10 9"/>
+          <path class="pink" d="M18 20.5c-1-.9-6-4.1-6-7.1 0-3.8 4.5-4.6 6-1.5 1.5-3.1 6-2.3 6 1.5 0 3-5 6.2-6 7.1Z"/>
+        </g>
+      </svg>
+      De Felipe para ti
+    </div>
+    <div class="tools">
+      <button id="lyrics" aria-haspopup="dialog" aria-controls="sheet">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 10h12M4 15h16M4 20h9"/></svg>
+        Letra
+      </button>
+      <button id="expand" aria-label="Pantalla completa" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path class="off" d="M3 9V4h5M16 4h5v5M21 15v5h-5M8 20H3v-5"/>
+          <path class="on" d="M8 4v5H3M21 9h-5V4M16 20v-5h5M3 15h5v5"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+  <main>
+    <section class="player" aria-label="Reproductor de Ay Tefa">
+      <div class="stage">
+        <h1>Ay Tefa<svg class="heart" viewBox="0 0 101 102" aria-hidden="true">
+          <path d="M44 90C37 78 1 48 7 26 11 11 30 19 39 41 46 10 71-5 83 9 99 28 68 69 44 90Z"/>
+          <path d="M48 85C64 65 88 35 86 17M41 95l7-10M8 34C9 13 26 13 39 42"/>
+        </svg></h1>
+        <p id="current" aria-live="polite" aria-atomic="true"></p>
+        <div class="interlude" aria-hidden="true"><i></i><i></i><i></i></div>
+      </div>
+      <div class="timeline">
+        <div class="wave">
+          <svg id="shape" viewBox="0 0 600 74" preserveAspectRatio="none" aria-hidden="true">
+            <defs><path id="bars"/><clipPath id="clip"><rect id="played" width="0" height="74"/></clipPath></defs>
+            <use href="#bars" class="remaining"/>
+            <use href="#bars" class="elapsed" clip-path="url(#clip)"/>
+          </svg>
+          <div id="needle"></div>
+          <input id="position" type="range" aria-label="Posición en la canción" min="0" step="0.01" value="0" max="123.68">
+        </div>
+        <div class="times" aria-hidden="true"><span id="time">0:00</span><span id="duration">2:03</span></div>
+      </div>
+      <div class="controls">
+        <button id="repeat" aria-label="Repetir canción" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15.5 2 3.7 3.5L15.5 9M19 5.5H7a4 4 0 0 0-4 4v2M8.5 22l-3.7-3.5L8.5 15M5 18.5h12a4 4 0 0 0 4-4v-2"/></svg>
+        </button>
+        <button id="back" class="skip" aria-label="Retroceder 10 segundos">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7.5 9A12 12 0 1 1 4 18M7.5 3v6H2"/><text x="16" y="21.5">10</text></svg>
+        </button>
+        <button id="play" aria-label="Reproducir">
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <path class="off" d="M9 5.8Q9 3.5 11 4.7L28 14.8Q30 16 28 17.2L11 27.3Q9 28.5 9 26.2Z"/>
+            <path class="on" d="M7 5h6v22H7zM19 5h6v22h-6z"/>
+          </svg>
+        </button>
+        <button id="next" class="skip" aria-label="Avanzar 10 segundos">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path transform="translate(32 0) scale(-1 1)" d="M7.5 9A12 12 0 1 1 4 18M7.5 3v6H2"/><text x="16" y="21.5">10</text></svg>
+        </button>
+        <button id="sound" aria-label="Silenciar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4.5v15L7 15H3Z"/><path class="off" d="M15.5 8.5a5.5 5.5 0 0 1 0 7M18.5 5.5a9.5 9.5 0 0 1 0 13"/><path class="on" d="m16 9 6 6m0-6-6 6"/></svg>
+        </button>
+      </div>
+      <p role="alert" id="error"></p>
+      <audio id="song" src="ay_tefa_song.wav" preload="metadata"></audio>
+      <noscript>Activa JavaScript para ver la letra sincronizada.<audio controls src="ay_tefa_song.wav"></audio></noscript>
+    </section>
+  </main>
+  <dialog id="sheet" aria-labelledby="sheet-title">
+    <div class="sheet-head">
+      <h2 id="sheet-title">Ay Tefa</h2>
+      <button id="close" aria-label="Cerrar letra" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    </div>
+    <div id="lines"></div>
+  </dialog>
+</body>
+</html>
