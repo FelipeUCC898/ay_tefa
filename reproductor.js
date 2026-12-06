@@ -39,7 +39,8 @@ function centerLine(index) {
 function render() {
   const t = audio.currentTime;
   const progress = Math.min(t / duration, 1);
-  const ms = Math.floor(t * 1000 + .0001);
+  // Al buscar, el navegador puede devolver unas millonésimas menos que la marca del SRT.
+  const ms = Math.round(t * 1000);
   const index = frases.findIndex(([start, end]) => start <= ms && ms < end);
   if (index !== previous) {
     lines.children[previous]?.removeAttribute("aria-current");

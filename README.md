@@ -16,7 +16,7 @@ El WAV y la letra se sirven como archivos estáticos. Quien tenga acceso a la p�
 
 ## Archivos
 
-- `ay_tefa_song.wav` y `lyrics.srt` son copias intactas de los originales.
+- `ay_tefa_song.wav` conserva el audio original. En `lyrics.srt` se ajustaron los tiempos de las 32 frases a la voz grabada, sin cambiar el texto. Las entradas se anticipan aproximadamente una décima de segundo para facilitar la lectura.
 - `datos.js` contiene las 32 entradas del SRT en milisegundos y las alturas de la onda. El reproductor usa esta copia para funcionar también al abrir el HTML directamente. Si corriges el SRT, actualiza también las entradas en `datos.js`.
 - `reproductor.js` consulta el tiempo del audio para mostrar cada frase desde su inicio hasta su fin.
 - `estilos.css` y `corazon.svg` definen la presentación.
