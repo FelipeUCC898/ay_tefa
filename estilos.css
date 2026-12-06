@@ -1,6 +1,6 @@
 :root {
   color-scheme: dark;
-  --paper: #fff5eb;
+  --paper: #faf8f6;
   --rose: #ffb0ab;
   --gutter: clamp(1.2rem, 5.6vw, 7.5rem);
   --serif: Georgia, "Times New Roman", serif;
@@ -9,16 +9,8 @@
 body {
   margin: 0;
   color: var(--paper);
-  background: #170e20;
+  background: radial-gradient(ellipse 56% 56% at 50% 48%, #222123 0%, #121214 47%, #040405 89%, #020202 100%) fixed;
   font: 1rem/1.4 "Segoe UI", system-ui, sans-serif;
-}
-.landscape {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  background:
-    linear-gradient(90deg, #180e206b, #24112536 40%, transparent 67%),
-    url("atardecer.png") 72% center / cover no-repeat;
 }
 svg { display: block; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; width: 1.5rem }
 button, input { color: inherit; background: none; border: none; padding: 0; cursor: pointer; font: inherit; -webkit-tap-highlight-color: transparent }
@@ -35,88 +27,66 @@ button:active { transform: scale(.92) }
 [hidden], button .on, button.active .off { display: none }
 button.active .on { display: block }
 :focus-visible { outline: 2px solid var(--rose); outline-offset: 4px }
-header, .dedication, .tools, .times, .controls, .sheet-head { display: flex; align-items: center }
+header, .tools, .times, .controls, .sheet-head { display: flex; align-items: center }
 header {
   width: 100%;
-  justify-content: space-between;
+  justify-content: flex-end;
   position: absolute;
   top: 0;
   padding: max(env(safe-area-inset-top), clamp(1.25rem, 5.2vh, 4rem)) var(--gutter) 0;
 }
-.dedication { gap: .85rem; font: italic clamp(1.15rem, 1.7vw, 1.55rem) var(--serif); text-shadow: 0 1px 6px #221329 }
-.dedication svg { width: 2.15rem; stroke-width: 1.45 }
-.pink { fill: var(--rose); stroke: #382037; stroke-width: 1 }
 .tools { gap: 1.2rem }
 #lyrics {
   padding: 0 1.3rem;
   gap: .6rem;
   font-weight: 500;
   border: 1px solid #fff5eb5c;
-  background: #29192e3d;
+  background: #ffffff08;
   border-radius: 2rem;
   backdrop-filter: blur(12px);
 }
 #lyrics svg { width: 1.16rem }
-#expand { filter: drop-shadow(0 1px 4px #211225) }
 main {
   display: flex;
   min-height: 100vh;
   min-height: 100svh;
   align-items: center;
-  padding: 6rem 0 3rem 9.5vw;
+  justify-content: center;
+  padding: max(5rem, env(safe-area-inset-top)) var(--gutter) max(5rem, env(safe-area-inset-bottom));
 }
-.player { width: min(38vw, 39rem); position: relative }
+.player { width: min(100%, 36rem); position: relative }
 .stage {
   position: relative;
-  height: clamp(12rem, 17vw, 18rem);
-  margin: 0 -1vw clamp(1rem, 2.4vw, 2.75rem);
+  height: clamp(11rem, 24svh, 15rem);
+  margin: 0 0 clamp(.8rem, 2svh, 1.75rem);
   display: grid;
   place-items: center;
   text-align: center;
   text-shadow: 0 2px 20px #12081933;
 }
-h1, #current, .interlude { margin: 0; grid-area: 1/1; transition: opacity .3s }
-h1 {
-  font: italic 400 min(10.35vw, 10.65rem)/1.22 var(--serif);
-  white-space: nowrap;
-  letter-spacing: -.067em;
-  transform: rotate(-5deg) translateY(-.04em);
-  padding-right: .38em;
-}
-.heart {
-  position: absolute;
-  right: -.19em;
-  top: .03em;
-  width: .5em;
-  transform: rotate(14deg);
-  stroke: var(--rose);
-  stroke-width: 4.1;
-}
-.heart path + path { stroke-width: 2.5 }
+#current, .interlude { margin: 0; grid-area: 1/1 }
 #current {
   text-wrap: balance;
   font: 400 clamp(1.95rem, 3.2vw, 3.3rem)/1.17 var(--serif);
   letter-spacing: -.025em;
 }
-#current, .interlude, .player:is(.singing,.gap) h1 { opacity: 0 }
-.singing #current, .gap .interlude { opacity: 1 }
-.interlude { display: flex; gap: .7rem }
-.interlude i { width: .6rem; height: .6rem; border-radius: 50%; background: var(--rose) }
-.gap.playing i { animation: pulse 1.6s ease-in-out infinite }
-.gap.playing i:nth-child(2) { animation-delay: .2s }
-.gap.playing i:nth-child(3) { animation-delay: .4s }
-@keyframes pulse { 50% { opacity: .35; transform: translateY(-3px) } }
+.interlude { display: flex; gap: .85rem; transition: opacity .16s }
+.singing .interlude { opacity: 0 }
+.interlude i { width: .72rem; height: .72rem; border-radius: 50%; background: var(--paper); box-shadow: 0 0 18px #ffffff20; animation: pulse 1.8s ease-in-out infinite }
+.interlude i:nth-child(2) { animation-delay: .2s }
+.interlude i:nth-child(3) { animation-delay: .4s }
+@keyframes pulse { 0%, 100% { opacity: .54 } 50% { opacity: 1; transform: translateY(-3px) } }
 @keyframes appear { from { opacity: .25; transform: translateY(.12em) } }
 #current span { display: block; animation: appear .23s ease-out }
 .wave { position: relative; height: clamp(3.6rem, 5vw, 5.2rem); --pos: 0% }
 #shape { width: 100%; height: 100%; stroke-width: 3.25 }
-.remaining { stroke: #ffe9e5a6 }
+.remaining { stroke: #efefefa6 }
 .elapsed { stroke: var(--rose) }
 #needle { position: absolute; left: var(--pos); top: 0; bottom: 0; width: 2px; background: var(--rose); box-shadow: 0 0 8px #ff9c9777 }
 #position { position: absolute; inset: 0; margin: 0; width: 100%; height: 100%; opacity: 0; touch-action: pan-y }
 .wave:focus-within:has(:focus-visible) { outline: 2px solid var(--rose); outline-offset: 6px }
-.times { margin-top: .5rem; justify-content: space-between; color: #ebdde5; font-variant-numeric: tabular-nums; font-size: .9rem }
-.controls { justify-content: space-between; margin: clamp(.75rem, 2vh, 2rem) auto 0; width: 94% }
+.times { margin-top: .5rem; justify-content: space-between; color: #dedede; font-variant-numeric: tabular-nums; font-size: .9rem }
+.controls { justify-content: space-between; margin: clamp(.75rem, 2vh, 2rem) auto 0; width: min(94%, 27rem) }
 .skip svg { width: 2rem; stroke-width: 1.85 }
 .skip text { text-anchor: middle; font: 600 11px "Segoe UI", sans-serif; fill: currentColor; stroke: none }
 #play { width: clamp(4.4rem, 6vw, 5.5rem); aspect-ratio: 1; background: var(--rose); color: #2b1426; box-shadow: 0 4px 38px #ff97712b }
@@ -126,7 +96,7 @@ h1 {
 #repeat[aria-pressed=true]::after { content: ""; position: absolute; bottom: 0; background: currentColor; border-radius: 50%; width: 5px; height: 5px }
 #error { position: absolute; text-align: center; width: 100%; font-size: .95rem }
 dialog {
-  background: #211326f7;
+  background: #161618f7;
   border: 1px solid #ffe3df30;
   border-radius: 1.5rem;
   width: min(36rem, 94vw);
@@ -134,70 +104,43 @@ dialog {
   padding: 0;
   box-shadow: 0 15px 60px #12081766;
 }
-dialog::backdrop { background: #12091780; backdrop-filter: blur(8px) }
+dialog::backdrop { background: #00000091; backdrop-filter: blur(8px) }
 .sheet-head { padding: 1rem 1.4rem 1rem 2rem; justify-content: space-between; border-bottom: 1px solid #fff2 }
 h2 { font: italic 2rem var(--serif); margin: 0 }
 #lines { max-height: 65svh; overflow-y: auto; padding: .8rem 1.25rem 1.6rem; overscroll-behavior: contain }
-#lines button { display: block; text-align: left; width: 100%; padding: .65rem .75rem; border-radius: .55rem; font: 1.32rem/1.35 var(--serif); color: #e0d1df }
+#lines button { display: block; text-align: left; width: 100%; padding: .65rem .75rem; border-radius: .55rem; font: 1.32rem/1.35 var(--serif); color: #d9d9da }
 #lines [aria-current] { color: var(--rose); background: #ffb0ab12 }
 @media (hover:hover) {
   button:hover, #lines button:hover { color: var(--rose) }
   #play:hover { color: #2b1426; background: #ffc4ba; transform: scale(1.05) }
-  #lyrics:hover { background-color: #321d32aa }
+  #lyrics:hover { background-color: #ffffff15 }
 }
-@media (min-aspect-ratio: 2/1) {
-  .landscape { background-position: center 40% }
-  .stage { height: 32vh; margin-bottom: 3vh }
-  h1 { font-size: min(9vw, 24vh) }
-  #current { font-size: min(3.2vw, 7vh) }
-}
-@media (max-aspect-ratio: 5/4), (max-width: 900px) and (min-height: 550px) {
-  .landscape {
-    bottom: auto;
-    height: 66svh;
-    background: linear-gradient(#130a204d, transparent 34%, transparent 62%, #170e20 100%),
-      url("atardecer.png") 89% 50% / cover no-repeat;
-  }
+@media (max-width: 700px) {
   header { padding-top: max(1.2rem, env(safe-area-inset-top)) }
-  .dedication { gap: .6rem; font-size: 1.14rem }
-  .dedication svg { width: 1.8rem }
   .tools { gap: .4rem }
   #lyrics { padding: 0 1rem; font-size: .93rem }
   #expand { margin-right: -.5rem }
-  main {
-    align-items: end;
-    justify-content: center;
-    padding: 46svh var(--gutter) max(5svh, env(safe-area-inset-bottom));
-  }
   .player { width: min(100%, 30rem) }
-  .stage { height: clamp(8rem, 19svh, 13rem); margin: 0 0 2svh }
-  h1 { font-size: min(23vw, 13.5svh, 8.6rem) }
-  #current { font-size: clamp(1.6rem, min(7.1vw, 3.85svh), 2.5rem) }
+  .stage { height: clamp(8.5rem, 21svh, 12rem); margin-bottom: 1.8svh }
+  #current { font-size: clamp(1.42rem, 7.1vw, 2.35rem) }
   .wave { height: clamp(2.9rem, 6.2svh, 4.2rem) }
   .times { margin-top: .28rem }
-  .controls { width: 100%; margin-top: 1.45svh }
+  .controls { margin-top: 1.45svh }
   #play { width: clamp(4rem, 8.8svh, 5.1rem) }
+  .interlude { gap: .7rem }
+  .interlude i { width: .6rem; height: .6rem }
 }
-@media (max-height: 550px) and (min-aspect-ratio: 5/4) {
+@media (max-height: 550px) {
   header { padding-top: .65rem }
-  main { padding: 3.8rem 0 1rem 5vw }
-  .player { width: max(44vw, 17.5rem) }
-  .stage { height: max(6rem, 33svh); margin-bottom: .6rem }
-  #current { font-size: min(3.6vw, 6.5vh) }
+  main { padding-block: 3.8rem 1.5rem }
+  .player { width: min(100%, 27rem) }
+  .stage { height: max(6rem, 30svh); margin-bottom: .6rem }
+  #current { font-size: min(4.6vw, 6.5vh) }
   .wave { height: 2.6rem }
   .times { margin-top: .15rem }
-  .controls { margin-top: .2rem; width: 100% }
+  .controls { margin-top: .2rem; width: min(100%, 22rem) }
   #play { width: 3.4rem }
 }
-@media (max-width: 360px) {
-  .tools { gap: 0 }
-  .dedication { font-size: 1rem; gap: .3rem }
-  .dedication svg { width: 1.4rem }
-  #lyrics { padding: 0 .7rem }
-  #lyrics svg { display: none }
-  main { padding-top: 43svh }
-  #current { font-size: 1.43rem }
-}
 @media (prefers-reduced-motion: reduce) {
-  *, #current span, .gap.playing i { animation: none; transition: none }
+  *, #current span, .interlude i { animation: none; transition: none }
 }

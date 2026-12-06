@@ -54,7 +54,6 @@ function render() {
     previous = index;
   }
   player.classList.toggle("singing", index >= 0);
-  player.classList.toggle("gap", index < 0 && ms >= frases[0][0] && ms < frases.at(-1)[1]);
   byId("played").setAttribute("width", String(600 * progress));
   byId("needle").style.left = (100 * progress) + "%";
   position.value = t;

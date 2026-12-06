@@ -1,6 +1,6 @@
 # ay_tefa
 
-Una canción de Felipe para Tefa. La página funciona con HTML, CSS y JavaScript sin dependencias externas.
+La página funciona con HTML, CSS y JavaScript sin dependencias externas.
 
 ## Escuchar
 
@@ -19,6 +19,6 @@ El WAV y la letra se sirven como archivos estáticos. Quien tenga acceso a la p�
 - `ay_tefa_song.wav` y `lyrics.srt` son copias intactas de los originales.
 - `datos.js` contiene las 32 entradas del SRT en milisegundos y las alturas de la onda. El reproductor usa esta copia para funcionar también al abrir el HTML directamente. Si corriges el SRT, actualiza también las entradas en `datos.js`.
 - `reproductor.js` consulta el tiempo del audio para mostrar cada frase desde su inicio hasta su fin.
-- `estilos.css`, `atardecer.png` y `corazon.svg` definen la presentación.
+- `estilos.css` y `corazon.svg` definen la presentación.
 
 [Configuración de compilación de Vercel](https://vercel.com/docs/builds/configure-a-build)

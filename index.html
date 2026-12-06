@@ -3,27 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#1b1024">
+  <meta name="theme-color" content="#050505">
   <meta name="robots" content="noindex,nofollow">
-  <title>Ay Tefa · Felipe</title>
+  <title>Escuchar</title>
   <link rel="icon" href="corazon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="estilos.css">
   <script src="datos.js" defer></script>
   <script src="reproductor.js" defer></script>
 </head>
 <body>
-  <div class="landscape" aria-hidden="true"></div>
   <header>
-    <div class="dedication">
-      <svg viewBox="0 0 36 30" aria-hidden="true">
-        <g transform="rotate(-9 18 15)">
-          <rect x="2" y="5" width="32" height="21" rx="3"/>
-          <path d="m3.5 7 14.5 11L32.5 7M3.5 24l10-9m9 0 10 9"/>
-          <path class="pink" d="M18 20.5c-1-.9-6-4.1-6-7.1 0-3.8 4.5-4.6 6-1.5 1.5-3.1 6-2.3 6 1.5 0 3-5 6.2-6 7.1Z"/>
-        </g>
-      </svg>
-      De Felipe para ti
-    </div>
     <div class="tools">
       <button id="lyrics" aria-haspopup="dialog" aria-controls="sheet">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 10h12M4 15h16M4 20h9"/></svg>
@@ -38,12 +27,8 @@
     </div>
   </header>
   <main>
-    <section class="player" aria-label="Reproductor de Ay Tefa">
+    <section class="player" aria-label="Reproductor">
       <div class="stage">
-        <h1>Ay Tefa<svg class="heart" viewBox="0 0 101 102" aria-hidden="true">
-          <path d="M44 90C37 78 1 48 7 26 11 11 30 19 39 41 46 10 71-5 83 9 99 28 68 69 44 90Z"/>
-          <path d="M48 85C64 65 88 35 86 17M41 95l7-10M8 34C9 13 26 13 39 42"/>
-        </svg></h1>
         <p id="current" aria-live="polite" aria-atomic="true"></p>
         <div class="interlude" aria-hidden="true"><i></i><i></i><i></i></div>
       </div>
